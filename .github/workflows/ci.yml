@@ -18,7 +18,7 @@ jobs:
           docker build -t heart-api:ci .
           docker run -d --rm --name heart-api-ci -p 8000:8000 heart-api:ci
           trap 'docker logs heart-api-ci; docker stop heart-api-ci' EXIT
-          curl --fail --retry 12 --retry-delay 5 --retry-connrefused http://localhost:8000/health
+          curl --fail --retry 12 --retry-delay 5 --retry-all-errors http://localhost:8000/health
           curl --fail -X POST http://localhost:8000/predict -H 'Content-Type: application/json' --data @sample.json
       - uses: actions/upload-artifact@v4
         if: always()
