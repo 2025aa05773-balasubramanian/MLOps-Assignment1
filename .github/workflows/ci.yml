@@ -1,0 +1,30 @@
+name: ML CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  validate-train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: ruff check --select F src tests
+      - run: pytest -q
+      - run: python -m src.eda && python -m src.train
+      - name: Build and smoke-test container
+        run: |
+          docker build -t heart-api:ci .
+          docker run -d --rm --name heart-api-ci -p 8000:8000 heart-api:ci
+          trap 'docker logs heart-api-ci; docker stop heart-api-ci' EXIT
+          curl --fail --retry 12 --retry-delay 5 --retry-connrefused http://localhost:8000/health
+          curl --fail -X POST http://localhost:8000/predict -H 'Content-Type: application/json' --data @sample.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: training-evidence
+          path: |
+            artifacts/
+            mlruns/
+          if-no-files-found: warn

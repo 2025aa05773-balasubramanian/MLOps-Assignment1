@@ -1,0 +1,1 @@
+Capture authentic screenshots here after running the GitHub Actions workflow, Docker build and prediction, Kubernetes deployment and metrics dashboard. Do not substitute diagrams for execution evidence. See README.md for commands.

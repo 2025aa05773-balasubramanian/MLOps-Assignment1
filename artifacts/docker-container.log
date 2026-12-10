@@ -1,0 +1,8 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:38618 - "GET /health HTTP/1.1" 200 OK
+INFO:heart_api:prediction status=success
+INFO:     172.17.0.1:38630 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:38642 - "GET /metrics HTTP/1.1" 200 OK

@@ -1,0 +1,11 @@
+{
+  "health": {
+    "status": "ready"
+  },
+  "sample_prediction": {
+    "prediction": 0,
+    "probability_disease": 0.12542867175303016,
+    "confidence": 0.8745713282469698
+  },
+  "metrics_counter_present": true
+}

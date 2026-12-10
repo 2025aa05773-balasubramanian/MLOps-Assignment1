@@ -1,0 +1,6 @@
+*
+!requirements-serve.txt
+!src/
+!src/**
+!artifacts/
+!artifacts/model.joblib

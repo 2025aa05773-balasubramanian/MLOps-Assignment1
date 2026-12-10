@@ -1,0 +1,39 @@
+{
+  "logistic_regression": {
+    "cv_roc_auc": 0.9024931590148981,
+    "cv_metrics": {
+      "cv_accuracy": 0.8471088435374149,
+      "cv_precision": 0.8767529146045769,
+      "cv_recall": 0.783399209486166,
+      "cv_f1": 0.8245007436109558,
+      "cv_roc_auc": 0.9024931590148981
+    },
+    "best_params": {
+      "model__C": 1
+    }
+  },
+  "random_forest": {
+    "cv_roc_auc": 0.8974860083555736,
+    "cv_metrics": {
+      "cv_accuracy": 0.8056122448979591,
+      "cv_precision": 0.8163493761140819,
+      "cv_recall": 0.7553359683794467,
+      "cv_f1": 0.7771236382938509,
+      "cv_roc_auc": 0.8974860083555736
+    },
+    "best_params": {
+      "model__max_depth": 3,
+      "model__n_estimators": 200
+    }
+  },
+  "selected": "logistic_regression",
+  "test_metrics": {
+    "accuracy": 0.8852459016393442,
+    "precision": 0.8387096774193549,
+    "recall": 0.9285714285714286,
+    "f1": 0.8813559322033898,
+    "roc_auc": 0.9664502164502166
+  },
+  "train_rows": 242,
+  "test_rows": 61
+}

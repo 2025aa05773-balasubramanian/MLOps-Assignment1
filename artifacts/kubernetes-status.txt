@@ -1,0 +1,14 @@
+NAME                                 STATUS   ROLES                  AGE     VERSION        INTERNAL-IP   EXTERNAL-IP   OS-IMAGE           KERNEL-VERSION     CONTAINER-RUNTIME
+node/k3d-heart-assignment-server-0   Ready    control-plane,master   2m11s   v1.31.5+k3s1   172.18.0.2    <none>        K3s v1.31.5+k3s1   7.0.0-44-generic   containerd://1.7.23-k3s2
+
+NAME                             READY   STATUS    RESTARTS   AGE   IP          NODE                            NOMINATED NODE   READINESS GATES
+pod/heart-api-764bf9996d-kxqx7   1/1     Running   0          52s   10.42.0.7   k3d-heart-assignment-server-0   <none>           <none>
+pod/heart-api-764bf9996d-wttbp   1/1     Running   0          52s   10.42.0.8   k3d-heart-assignment-server-0   <none>           <none>
+
+NAME                 TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/heart-api    LoadBalancer   10.43.20.242   172.18.0.2    80:30991/TCP   52s     app=heart-api
+service/kubernetes   ClusterIP      10.43.0.1      <none>        443/TCP        2m11s   <none>
+
+NAME                   ENDPOINTS                       AGE
+endpoints/heart-api    10.42.0.7:8000,10.42.0.8:8000   52s
+endpoints/kubernetes   172.18.0.2:6443                 2m11s
