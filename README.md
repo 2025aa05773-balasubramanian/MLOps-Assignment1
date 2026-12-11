@@ -79,7 +79,7 @@ Refer to the final report for setup, prediction and monitoring results. Do not c
 
 ## CI and submission evidence
 
-The GitHub Actions workflow lints, tests, runs EDA and trains, builds the Docker image, smoke-tests the container, then uploads generated artifacts and MLflow files even on failure. The hosted workflow passed and selected execution screenshots are included in screenshots/. The final report documents the verified BITS lab deployment. A short video is submitted separately; no public API URL is claimed.
+The GitHub Actions workflow lints, tests, runs EDA and trains, builds the Docker image, smoke-tests the container, then uploads generated artifacts and MLflow files even on failure. The hosted workflow passed and selected execution screenshots are included in screenshots/. The final report documents the verified BITS lab deployment. The walkthrough video is included in videos/; no public API URL is claimed.
 
 This small historical dataset is unsuitable for clinical decisions: external validation, calibration, privacy, security, drift detection, and clinical review are necessary before real-world use.
 
@@ -91,7 +91,7 @@ The 10-page report for Balasubramanian D (2025aa05773) documents the BITS virtua
 - [Final report (Word)](Heart_MLOps_Final_Report.docx)
 - [Selected execution screenshots](screenshots/)
 
-The walkthrough video is to be recorded and submitted separately.
+The walkthrough video is included in videos/.
 
 ## Verified Kubernetes Ingress access
 
@@ -108,3 +108,9 @@ docker exec k3d-heart-lab-server-0 kubectl get ingress,service,pods
 ```
 
 Add the port mapping once per cluster. Verified output: health ready, prediction 0, disease probability 0.12543, confidence 0.87457, Traefik Ingress address 172.18.0.2 and two Running API pods. Open http://127.0.0.1:18081/docs inside the lab for Swagger UI.
+
+## Walkthrough video
+
+[Download or watch the MP4 demo](videos/2025aa05773_MLOps_Assignment1_Demo_1.25x.mp4)
+
+Duration: approximately 5 minutes 49 seconds; size: 6.8 MiB. The recording is retimed to 1.25x with pitch-preserving audio and the outer browser bar removed to exclude the remote-session token. It shows the earlier deployment state; the final report and Ingress screenshot document the subsequent verified Ingress configuration.
