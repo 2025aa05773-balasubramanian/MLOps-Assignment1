@@ -79,3 +79,13 @@ If the cluster is stopped, start it using `sg docker -c '.tools/k3d cluster star
 The GitHub Actions workflow lints, tests, runs EDA and trains, builds the Docker image, smoke-tests the container, then uploads generated artifacts and MLflow files even on failure. Push this directory to the repository and inspect Actions. Add actual workflow and deployment screenshots and a short screen recording to your submission. `screenshots/README.md` describes evidence to capture. No public URL is assumed.
 
 This small historical dataset is unsuitable for clinical decisions: external validation, calibration, privacy, security, drift detection, and clinical review are necessary before real-world use.
+
+## Final submission report and evidence
+
+The 10-page report for Balasubramanian D (2025aa05773) documents the BITS virtual-lab run, model results, CI validation, Kubernetes deployment and monitoring.
+
+- [Final report (PDF)](Heart_MLOps_Final_Report.pdf)
+- [Final report (Word)](Heart_MLOps_Final_Report.docx)
+- [Selected execution screenshots](screenshots/)
+
+The walkthrough video is to be recorded and submitted separately.
