@@ -17,7 +17,7 @@ pip install -r requirements.txt
 python -m src.eda
 python -m src.train
 ruff check --select F src tests
-pytest -q
+python -m pytest -q
 mlflow ui --backend-store-uri ./mlruns --port 5000
 ```
 
@@ -60,23 +60,26 @@ kubectl port-forward service/heart-api 8000:80
 
 Alternatively use `minikube tunnel` to provision the LoadBalancer IP; in a cloud cluster push the image to a registry, replace the image reference, and configure access controls and TLS. Kubernetes resources include readiness/liveness probes and resource limits. The Prometheus scrape annotations are available for a configured Prometheus installation; no Grafana instance is included.
 
-## Verified local k3d deployment
+## Verified BITS lab Kubernetes deployment
 
-A dedicated local cluster named `heart-assignment` was created with k3d v5.9.0 and K3s v1.31.5. The `heart-api` deployment rolled out with two ready replicas and a LoadBalancer service; a request from inside the cluster returned HTTP 200. See `artifacts/kubernetes-status.txt`, `artifacts/kubernetes-smoke-test.json` and `artifacts/kubernetes-metrics-check.txt` for captured output. This older K3s release is for the local coursework demonstration; update and validate Kubernetes components before any production use.
+The final report and screenshots document the `heart-lab` k3d cluster with K3s v1.35.5+k3s1, two ready API replicas, successful service prediction, and per-pod monitoring. The LoadBalancer external IP is pending; access was verified inside the cluster. The Docker API is available at `http://127.0.0.1:18080` inside the lab.
 
-The cluster-specific kubeconfig, which contains credentials, is stored locally at `.tools/heart-assignment.kubeconfig` and is excluded from Git. To inspect the running cluster and access the service locally:
+Keep project files in `~/workspace/MLOps-Assignment1`. Download k3d v5.9.0 from its official GitHub release into `.tools/k3d`, then use:
 
 ```bash
-export KUBECONFIG="$PWD/.tools/heart-assignment.kubeconfig"
-.tools/kubectl get nodes,pods,service
-.tools/kubectl port-forward --address 127.0.0.1 service/heart-api 8000:80
+.tools/k3d cluster create heart-lab --api-port 127.0.0.1:16443 --kubeconfig-update-default=false --kubeconfig-switch-context=false
+docker tag heart-api:lab heart-api:local
+.tools/k3d image import heart-api:local --cluster heart-lab
+docker exec -i k3d-heart-lab-server-0 kubectl apply -f - < k8s/deployment.yaml
+docker exec k3d-heart-lab-server-0 kubectl rollout status deployment/heart-api
+docker exec k3d-heart-lab-server-0 kubectl get nodes,pods,deployment,service
 ```
 
-If the cluster is stopped, start it using `sg docker -c '.tools/k3d cluster start heart-assignment'`, or use `k3d` directly from a session with Docker group access. The kubeconfig applies only to this machine and cluster; do not commit or share it. The standalone Docker test container currently listens on 127.0.0.1:18080.
+Refer to the final report for setup, prediction and monitoring results. Do not commit cluster credentials or local environments.
 
 ## CI and submission evidence
 
-The GitHub Actions workflow lints, tests, runs EDA and trains, builds the Docker image, smoke-tests the container, then uploads generated artifacts and MLflow files even on failure. Push this directory to the repository and inspect Actions. Add actual workflow and deployment screenshots and a short screen recording to your submission. `screenshots/README.md` describes evidence to capture. No public URL is assumed.
+The GitHub Actions workflow lints, tests, runs EDA and trains, builds the Docker image, smoke-tests the container, then uploads generated artifacts and MLflow files even on failure. The hosted workflow passed and selected execution screenshots are included in screenshots/. The final report documents the verified BITS lab deployment. A short video is submitted separately; no public API URL is claimed.
 
 This small historical dataset is unsuitable for clinical decisions: external validation, calibration, privacy, security, drift detection, and clinical review are necessary before real-world use.
 

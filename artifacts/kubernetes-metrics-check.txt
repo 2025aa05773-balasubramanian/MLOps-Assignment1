@@ -1,1 +1,0 @@
-Prometheus prediction counter and latency histogram are exposed by the Kubernetes service.
