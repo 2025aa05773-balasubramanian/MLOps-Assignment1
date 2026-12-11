@@ -62,7 +62,7 @@ Alternatively use `minikube tunnel` to provision the LoadBalancer IP; in a cloud
 
 ## Verified BITS lab Kubernetes deployment
 
-The final report and screenshots document the `heart-lab` k3d cluster with K3s v1.35.5+k3s1, two ready API replicas, successful service prediction, and per-pod monitoring. The LoadBalancer external IP is pending; access was verified inside the cluster. The Docker API is available at `http://127.0.0.1:18080` inside the lab.
+The final report and screenshots document the `heart-lab` k3d cluster with K3s v1.35.5+k3s1, two ready API replicas, successful service prediction, and per-pod monitoring. A ClusterIP service is exposed through Traefik Ingress. Health and prediction were verified from the lab host at http://127.0.0.1:18081. The Docker API is available at `http://127.0.0.1:18080` inside the lab.
 
 Keep project files in `~/workspace/MLOps-Assignment1`. Download k3d v5.9.0 from its official GitHub release into `.tools/k3d`, then use:
 
@@ -92,3 +92,19 @@ The 10-page report for Balasubramanian D (2025aa05773) documents the BITS virtua
 - [Selected execution screenshots](screenshots/)
 
 The walkthrough video is to be recorded and submitted separately.
+
+## Verified Kubernetes Ingress access
+
+Apply both manifests, then publish the Traefik HTTP port on the lab loopback interface:
+
+```bash
+docker exec -i k3d-heart-lab-server-0 kubectl apply -f - < k8s/deployment.yaml
+docker exec -i k3d-heart-lab-server-0 kubectl apply -f - < k8s/ingress.yaml
+docker exec k3d-heart-lab-server-0 kubectl rollout status deployment/traefik -n kube-system --timeout=180s
+.tools/k3d node edit k3d-heart-lab-serverlb --port-add 127.0.0.1:18081:80
+curl --fail http://127.0.0.1:18081/health
+curl --fail -X POST http://127.0.0.1:18081/predict -H 'Content-Type: application/json' --data @sample.json
+docker exec k3d-heart-lab-server-0 kubectl get ingress,service,pods
+```
+
+Add the port mapping once per cluster. Verified output: health ready, prediction 0, disease probability 0.12543, confidence 0.87457, Traefik Ingress address 172.18.0.2 and two Running API pods. Open http://127.0.0.1:18081/docs inside the lab for Swagger UI.
