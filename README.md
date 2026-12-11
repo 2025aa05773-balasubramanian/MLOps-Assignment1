@@ -79,7 +79,7 @@ Refer to the final report for setup, prediction and monitoring results. Do not c
 
 ## CI and submission evidence
 
-The GitHub Actions workflow lints, tests, runs EDA and trains, builds the Docker image, smoke-tests the container, then uploads generated artifacts and MLflow files even on failure. The hosted workflow passed and selected execution screenshots are included in screenshots/. The final report documents the verified BITS lab deployment. The walkthrough video is included in videos/; no public API URL is claimed.
+The GitHub Actions workflow lints, tests, runs EDA and trains, builds the Docker image, smoke-tests the container, then uploads generated artifacts and MLflow files even on failure. The hosted workflow passed and selected execution screenshots are included in screenshots/. The final report documents the verified BITS lab deployment. The original walkthrough video is attached to the GitHub Release linked below; no public API URL is claimed.
 
 This small historical dataset is unsuitable for clinical decisions: external validation, calibration, privacy, security, drift detection, and clinical review are necessary before real-world use.
 
@@ -88,7 +88,6 @@ This small historical dataset is unsuitable for clinical decisions: external val
 The 10-page report for Balasubramanian D (2025aa05773) documents the BITS virtual-lab run, model results, CI validation, Kubernetes deployment and monitoring.
 
 - [Final report (PDF)](2025aa05773_MLops_Assignment1_Report.pdf)
-- [Final report (Word)](2025aa05773_MLops_Assignment1_Report.docx)
 - [Selected execution screenshots](screenshots/)
 
 The original walkthrough video is attached to the GitHub Release linked below.
