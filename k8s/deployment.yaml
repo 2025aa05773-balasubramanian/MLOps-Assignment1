@@ -34,7 +34,7 @@ kind: Service
 metadata:
   name: heart-api
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector: {app: heart-api}
   ports:
     - port: 80
