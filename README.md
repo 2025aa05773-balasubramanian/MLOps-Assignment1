@@ -87,8 +87,8 @@ This small historical dataset is unsuitable for clinical decisions: external val
 
 The 10-page report for Balasubramanian D (2025aa05773) documents the BITS virtual-lab run, model results, CI validation, Kubernetes deployment and monitoring.
 
-- [Final report (PDF)](Heart_MLOps_Final_Report.pdf)
-- [Final report (Word)](Heart_MLOps_Final_Report.docx)
+- [Final report (PDF)](2025aa05773_MLops_Assignment1_Report.pdf)
+- [Final report (Word)](2025aa05773_MLops_Assignment1_Report.docx)
 - [Selected execution screenshots](screenshots/)
 
 The original walkthrough video is attached to the GitHub Release linked below.
@@ -114,4 +114,3 @@ Add the port mapping once per cluster. Verified output: health ready, prediction
 [Download the original MP4 demo](https://github.com/2025aa05773-balasubramanian/MLOps-Assignment1/releases/download/v1.0-demo/2025aa05773_MLOps_Assignment1_Demo.mp4)
 
 The original, unmodified recording is available under [GitHub Releases](https://github.com/2025aa05773-balasubramanian/MLOps-Assignment1/releases/tag/v1.0-demo). Duration: approximately 7 minutes 16 seconds; size: 143.46 MiB; normal playback speed. Use this original for submission instead of the earlier compressed copy. The final report and Ingress screenshot document the subsequent verified Ingress configuration.
-
