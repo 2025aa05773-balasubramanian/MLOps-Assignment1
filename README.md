@@ -91,7 +91,7 @@ The 10-page report for Balasubramanian D (2025aa05773) documents the BITS virtua
 - [Final report (Word)](Heart_MLOps_Final_Report.docx)
 - [Selected execution screenshots](screenshots/)
 
-The walkthrough video is included in videos/.
+The original walkthrough video is attached to the GitHub Release linked below.
 
 ## Verified Kubernetes Ingress access
 
@@ -111,6 +111,7 @@ Add the port mapping once per cluster. Verified output: health ready, prediction
 
 ## Walkthrough video
 
-[Download or watch the MP4 demo](videos/2025aa05773_MLOps_Assignment1_Demo_1.25x.mp4)
+[Download the original MP4 demo](https://github.com/2025aa05773-balasubramanian/MLOps-Assignment1/releases/download/v1.0-demo/2025aa05773_MLOps_Assignment1_Demo.mp4)
 
-Duration: approximately 5 minutes 49 seconds; size: 6.8 MiB. The recording is retimed to 1.25x with pitch-preserving audio and the outer browser bar removed to exclude the remote-session token. It shows the earlier deployment state; the final report and Ingress screenshot document the subsequent verified Ingress configuration.
+The original, unmodified recording is available under [GitHub Releases](https://github.com/2025aa05773-balasubramanian/MLOps-Assignment1/releases/tag/v1.0-demo). Duration: approximately 7 minutes 16 seconds; size: 143.46 MiB; normal playback speed. Use this original for submission instead of the earlier compressed copy. The final report and Ingress screenshot document the subsequent verified Ingress configuration.
+
